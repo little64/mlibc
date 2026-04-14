@@ -4,7 +4,7 @@
 
 #if defined(__x86_64__) || defined(__i386__) || defined(__m68k__)
 typedef long blksize_t;
-#elif defined(__riscv) || defined(__aarch64__) || defined(__loongarch64)
+#elif defined(__riscv) || defined(__aarch64__) || defined(__loongarch64) || defined(__little64__)
 typedef int blksize_t;
 #endif
 

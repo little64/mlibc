@@ -45,6 +45,9 @@ constexpr inline ptrdiff_t tlsOffsetFromTp = -0x7000;
 #elif defined(__loongarch64)
 constexpr inline bool tlsAboveTp = true;
 constexpr inline uintptr_t tlsOffsetFromTp = 0;
+#elif defined(__little64__)
+constexpr inline bool tlsAboveTp = true;
+constexpr inline uintptr_t tlsOffsetFromTp = 0;
 #else
 #	error Unknown architecture
 #endif

@@ -1,0 +1,20 @@
+[properties]
+skip_sanity_check = true
+
+[binaries]
+c = 'clang'
+cpp = 'clang++'
+ar = 'llvm-ar'
+strip = 'llvm-strip'
+ld = 'ld.lld'
+
+[built-in options]
+c_args = ['-target', 'little64', '-ffreestanding']
+cpp_args = ['-target', 'little64', '-ffreestanding']
+cpp_std = 'c++23'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'little64'
+cpu = 'little64'
+endian = 'little'

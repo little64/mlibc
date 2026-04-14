@@ -186,6 +186,9 @@ int Sysdeps<TcbSet>::operator()(void *pointer) {
 #elif defined(__loongarch64)
 	uintptr_t thread_data = reinterpret_cast<uintptr_t>(pointer) + sizeof(Tcb);
 	asm volatile ("move $tp, %0" :: "r"(thread_data));
+#elif defined(__little64__)
+	uintptr_t thread_data = reinterpret_cast<uintptr_t>(pointer) + sizeof(Tcb);
+	asm volatile ("SSR %0, %1" :: "r"((uintptr_t)0x8000), "r"(thread_data) : "memory");
 #else
 #error "Missing architecture specific code."
 #endif
@@ -1459,7 +1462,9 @@ int Sysdeps<BeforeCancellableSyscall>::operator()(ucontext_t *uct) {
 #elif defined(__m68k__)
 	auto pc = reinterpret_cast<void*>(uct->uc_mcontext.gregs[R_PC]);
 #elif defined(__loongarch64)
-	auto pc = reinterpret_cast<void*>(uct->uc_mcontext.pc);
+	auto pc = reinterpret_cast<void*>(uct->uc_mcontext.epc);
+#elif defined(__little64__)
+	auto pc = reinterpret_cast<void*>(uct->uc_mcontext.epc);
 #else
 #error "Missing architecture specific code."
 #endif

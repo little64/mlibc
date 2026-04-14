@@ -703,6 +703,31 @@ typedef struct __ucontext {
 	__extension__ mcontext_t uc_mcontext;
 } ucontext_t;
 
+#elif defined(__little64__)
+
+#define NGREG 19
+
+typedef struct sigcontext {
+	unsigned long gpr[16];
+	unsigned long epc;
+	unsigned long cpu_ctl;
+	unsigned long tp;
+} mcontext_t;
+
+struct sigaltstack {
+	void *ss_sp;
+	int ss_flags;
+	size_t ss_size;
+};
+
+typedef struct __ucontext {
+	unsigned long uc_flags;
+	struct __ucontext *uc_link;
+	stack_t uc_stack;
+	sigset_t uc_sigmask;
+	mcontext_t uc_mcontext;
+} ucontext_t;
+
 #else
 #error "Missing architecture specific code."
 #endif

@@ -203,6 +203,7 @@ if default_library_paths.length() == 0
 		'arm': 32,
 		'm68k': 32,
 		'loongarch64': 64,
+		'little64': 64,
 	}
 	if target_word_size.get(target_machine.cpu_family()) == 64
 		default_library_paths = ['/lib', '/lib64', '/usr/lib', '/usr/lib64']
@@ -459,6 +460,7 @@ internal_sources = [
 	'options/internal/gcc-extra/cxxabi.cpp',
 	'options/internal' / host_machine.cpu_family() / 'setjmp.S',
 	'options/internal' / host_machine.cpu_family() / 'fenv.S',
+	'options/internal' / host_machine.cpu_family() / 'atomics.S',
 ]
 
 if host_machine.cpu_family() == 'riscv64'
@@ -523,7 +525,8 @@ rtld_sources += [
 	'options/internal/generic/ubsan.cpp',
 	'options/rtld/generic/main.cpp',
 	'options/rtld/generic/linker.cpp',
-	'options/rtld' / host_machine.cpu_family() / 'runtime.S'
+	'options/rtld' / host_machine.cpu_family() / 'runtime.S',
+	'options/internal' / host_machine.cpu_family() / 'atomics.S',
 ]
 
 rtld_dso_sources += ['options/rtld' / host_machine.cpu_family() / 'entry.S']

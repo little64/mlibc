@@ -61,7 +61,7 @@ struct shmid_ds {
 	unsigned long shm_nattch;
 	unsigned long __unused[2];
 };
-#elif defined(__x86_64__) || defined(__aarch64__) || (defined(__riscv) && __riscv_xlen == 64) || defined(__loongarch64)
+#elif defined(__x86_64__) || defined(__aarch64__) || (defined(__riscv) && __riscv_xlen == 64) || defined(__loongarch64) || defined(__little64__)
 struct shmid_ds {
 	struct ipc_perm shm_perm;
 	size_t shm_segsz;

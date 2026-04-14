@@ -190,6 +190,11 @@ static_assert(sizeof(Tcb) - offsetof(Tcb, cancelBits) == 96);
 static_assert(sizeof(Tcb) - offsetof(Tcb, cancelBits) == 0x30);
 #elif defined(__loongarch64)
 static_assert(sizeof(Tcb) - offsetof(Tcb, cancelBits) == 96);
+#elif defined(__little64__)
+// The thread pointer on Little64 points to *after* the TCB (variant I TLS),
+// same layout as RISC-V. The value in sysdeps/linux/little64/cp_syscall.S
+// must be updated if this struct changes.
+static_assert(sizeof(Tcb) - offsetof(Tcb, cancelBits) == 96);
 #else
 #error "Missing architecture specific code."
 #endif

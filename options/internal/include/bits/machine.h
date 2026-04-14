@@ -118,6 +118,12 @@ struct __mlibc_jmpbuf_register_state {
 	double __fs6;
 	double __fs7;
 };
+#elif defined (__little64__)
+struct __mlibc_jmpbuf_register_state {
+	__mlibc_uint64 __lr;   /* R14 */
+	__mlibc_uint64 __fp;   /* R11 */
+	__mlibc_uint64 __sp;   /* R13 */
+};
 #else
 #  error "Missing architecture specific code"
 #endif

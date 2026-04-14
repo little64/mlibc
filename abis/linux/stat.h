@@ -66,7 +66,7 @@ struct stat {
 	long __unused[3];
 };
 
-#elif (defined(__riscv) && __riscv_xlen == 64) || defined (__aarch64__) || defined(__loongarch64)
+#elif (defined(__riscv) && __riscv_xlen == 64) || defined (__aarch64__) || defined(__loongarch64) || defined(__little64__)
 
 struct stat {
 	dev_t st_dev;

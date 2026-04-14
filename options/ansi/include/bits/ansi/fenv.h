@@ -125,6 +125,18 @@ typedef struct {
 	unsigned int __fp_control_register;
 } fenv_t;
 
+#elif defined(__little64__)
+
+/* Little64 has no FPU. */
+#define FE_ALL_EXCEPT 0
+#define FE_TONEAREST  0
+
+typedef unsigned int fexcept_t;
+
+typedef struct {
+	unsigned int __dummy;
+} fenv_t;
+
 #else
 #error Unknown architecture
 #endif
